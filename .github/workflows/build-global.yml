@@ -15,7 +15,10 @@ jobs:
           submodules: recursive
 
       - name: Build 470-global profile
-        run: python tools/firmware/build_board.py 470-global
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          python tools/firmware/build_board.py 470-global
 
       - name: Upload compiled firmware binaries
         uses: actions/upload-artifact@v4
