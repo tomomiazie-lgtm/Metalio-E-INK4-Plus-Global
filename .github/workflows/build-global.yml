@@ -1,0 +1,29 @@
+name: Build 470-global Firmware
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v6.1
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build 470-global profile
+        run: python tools/firmware/build_board.py 470-global
+
+      - name: Upload compiled firmware binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: metalio-470-global-firmware
+          path: |
+            build/470-global/*.bin
+            build/470-global/bootloader/*.bin
+            build/470-global/partition_table/*.bin
+            build/470-global/flash_args
+            build/470-global/flasher_args.json
