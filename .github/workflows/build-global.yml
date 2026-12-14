@@ -23,6 +23,7 @@ jobs:
             source "/opt/esp/idf/export.sh"
           fi
           pip install --upgrade Pillow qoi-conv
+          sed -i 's/gdma_get_alignment_constraints/gdma_get_channel_alignment_constraints/g' components/78__uart-uhci/src/uart_uhci.cc
           python3 tools/firmware/build_board.py 470-global
 
       - name: Upload compiled firmware binaries
@@ -35,4 +36,3 @@ jobs:
             build/470-global/partition_table/*.bin
             build/470-global/flash_args
             build/470-global/flasher_args.json
-
