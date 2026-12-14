@@ -22,7 +22,7 @@ jobs:
           elif [ -f "/opt/esp/idf/export.sh" ]; then
             source "/opt/esp/idf/export.sh"
           fi
-          pip install --upgrade Pillow
+          pip install --upgrade Pillow qoi-conv
           python3 tools/firmware/build_board.py 470-global
 
       - name: Upload compiled firmware binaries
@@ -35,3 +35,4 @@ jobs:
             build/470-global/partition_table/*.bin
             build/470-global/flash_args
             build/470-global/flasher_args.json
+
