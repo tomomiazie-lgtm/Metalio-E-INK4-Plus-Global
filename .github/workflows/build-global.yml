@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: espressif/idf:release-v6.1
+      image: espressif/idf:v6.1
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,7 +23,6 @@ jobs:
             source "/opt/esp/idf/export.sh"
           fi
           pip install --upgrade Pillow qoi-conv
-          sed -i 's/gdma_get_alignment_constraints/gdma_get_channel_alignment_constraints/g' components/78__uart-uhci/src/uart_uhci.cc
           python3 tools/firmware/build_board.py 470-global
 
       - name: Upload compiled firmware binaries
