@@ -17,8 +17,13 @@ jobs:
       - name: Build 470-global profile
         shell: bash
         run: |
-          . $IDF_PATH/export.sh
-          python tools/firmware/build_board.py 470-global
+          if [ -n "$IDF_PATH" ] && [ -f "$IDF_PATH/export.sh" ]; then
+            source "$IDF_PATH/export.sh"
+          elif [ -f "/opt/esp/idf/export.sh" ]; then
+            source "/opt/esp/idf/export.sh"
+          fi
+          pip install --upgrade Pillow
+          python3 tools/firmware/build_board.py 470-global
 
       - name: Upload compiled firmware binaries
         uses: actions/upload-artifact@v4
